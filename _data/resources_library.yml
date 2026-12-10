@@ -132,4 +132,54 @@ entries:
     access: "free"
     description: "Slides, and some videos, of talks on stellarator optimization, plasma turbulence and numerical methods."
 
+    - title: "Plasma Physics I"
+    link: "https://courses.physics.ucsd.edu/2018/Fall/physics218a/lecture.html"
+    type: "course"
+    topics: ["Plasma basics"]
+    level: "introductory"
+    author: "Patrick Diamond"
+    language: "English"
+    access: "free"
+    description: "Course on Plasma Physics"
+
+    - title: "Plasma Physics II"
+    link: "https://courses.physics.ucsd.edu/2020/Winter/physics218b/"
+    type: "course"
+    topics: ["Plasma basics"]
+    level: "introductory"
+    author: "Patrick Diamond"
+    language: "English"
+    access: "free"
+    description: "Course on Plasma Physics"
+
+    - title: "Plasma Physics III"
+    link: "https://courses.physics.ucsd.edu/2021/Spring/physics218c/lecture.html"
+    type: "course"
+    topics: ["Plasma basics"]
+    level: "introductory"
+    author: "Patrick Diamond"
+    language: "English"
+    access: "free"
+    description: "Course on Plasma Physics"
+
+     - title: "Plasma Physics"
+    link: "https://courses.physics.ucsd.edu/2007/Fall/physics218a/"
+    type: "course"
+    topics: ["Plasma basics"]
+    level: "introductory"
+    author: "Valentin Shevchenko"
+    language: "English"
+    access: "free"
+    description: "Course on Plasma Physics"
+
+    - title: "Non-Linear Plasma Theory"
+    link: "https://courses.physics.ucsd.edu/2016/Spring/physics235/lecture.html"
+    type: "course"
+    topics: ["Plasma basics"]
+    level: "introductory"
+    author: "Patrick Diamond"
+    language: "English"
+    access: "free"
+    description: "Course on Non-Linear Plasma Theory"
+
   
