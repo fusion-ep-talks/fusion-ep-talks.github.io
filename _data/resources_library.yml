@@ -187,6 +187,6 @@ entries:
     topics: ["MHD & equilibrium","Transport","Turbulence","Heating & current drive","Computational methods"]
     level: "intermediate"
     author: "YouJun Hu (胡友俊)"
-    language: ["English","Simplified Chinese"]
+    language: "English","Simplified Chinese"
     access: "free"
     description: "Resources for research notes, talks, publications, and software."
