@@ -144,8 +144,8 @@ entries:
   - title: "Plasma Physics II"
     link: "https://courses.physics.ucsd.edu/2020/Winter/physics218b/"
     type: "course"
-    topics: ["Plasma basics"]
-    level: "introductory"
+    topics: ["MHD & equilibrium","Transport","Turbulence"]
+    level: "intermediate"
     author: "Patrick Diamond"
     language: "English"
     access: "free"
@@ -154,8 +154,8 @@ entries:
   - title: "Plasma Physics III"
     link: "https://courses.physics.ucsd.edu/2021/Spring/physics218c/lecture.html"
     type: "course"
-    topics: ["Plasma basics"]
-    level: "intermediate"
+    topics: ["Transport", "Turbulence"]
+    level: "advanced"
     author: "Patrick Diamond"
     language: "English"
     access: "free"
@@ -174,7 +174,7 @@ entries:
   - title: "Non-Linear Plasma Theory"
     link: "https://courses.physics.ucsd.edu/2016/Spring/physics235/lecture.html"
     type: "course"
-    topics: ["Plasma basics"]
+    topics: ["Transport", "Turbulence"]
     level: "advanced"
     author: "Patrick Diamond"
     language: "English"
