@@ -155,7 +155,7 @@ entries:
   - title: "Plasma Physics III"
     link: "https://courses.physics.ucsd.edu/2021/Spring/physics218c/lecture.html"
     type: "course"
-    topics: ["Transport", "Turbulence"]
+    topics: ["Transport", "Turbulence", "Plasma wall interactions"]
     level: "advanced"
     author: "Patrick Diamond"
     language: "English"
