@@ -369,11 +369,22 @@ author_profile: false
 {%- assign lib_types = lib.types -%}
 {%- assign lib_levels = lib.levels -%}
  
-{%- comment -%} Distinct languages (blank language = English) {%- endcomment -%}
+{%- comment -%} Distinct languages (blank language = English; supports string or list) {%- endcomment -%}
 {%- assign lang_str = "" -%}
 {%- for e in lib_entries -%}
-  {%- assign l = e.language | default: "English" | strip -%}
-  {%- assign lang_str = lang_str | append: l | append: "|" -%}
+  {%- if e.language.first -%}
+    {%- for l in e.language -%}
+      {%- assign l_clean = l | strip -%}
+      {%- if l_clean != "" -%}{%- assign lang_str = lang_str | append: l_clean | append: "|" -%}{%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign l = e.language | default: "English" | strip -%}
+    {%- assign lang_parts = l | split: "," -%}
+    {%- for part in lang_parts -%}
+      {%- assign l_clean = part | strip -%}
+      {%- if l_clean != "" -%}{%- assign lang_str = lang_str | append: l_clean | append: "|" -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
 {%- endfor -%}
 {%- assign lang_list = lang_str | split: "|" | uniq | sort -%}
  
@@ -431,7 +442,19 @@ author_profile: false
   {%- for e in ordered_entries -%}
     {%- assign e_type = e.type | append: "" | downcase | strip -%}
     {%- assign e_level = e.level | append: "" | downcase | strip -%}
-    {%- assign e_lang = e.language | default: "English" | strip -%}
+    {%- if e.language.first -%}
+      {%- assign lang_arr = e.language -%}
+    {%- else -%}
+      {%- assign e_lang_raw = e.language | default: "English" | strip -%}
+      {%- assign lang_arr = e_lang_raw | split: "," -%}
+    {%- endif -%}
+    {%- assign e_lang_str = "" -%}
+    {%- for l in lang_arr -%}
+      {%- assign l_clean = l | strip -%}
+      {%- if l_clean != "" -%}{%- assign e_lang_str = e_lang_str | append: l_clean | append: "|" -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign e_lang_list = e_lang_str | split: "|" -%}
+    {%- assign e_lang = e_lang_list | join: "|" -%}
     {%- assign e_topics = e.topics | join: "|" -%}
     {%- assign e_type_label = lib_types[e_type] | default: "Resource" -%}
     {%- assign e_level_label = lib_levels[e_level] -%}
@@ -439,14 +462,14 @@ author_profile: false
     {%- assign e_link = e.link | append: "" | strip -%}
     {%- if e_link != "" -%}{%- unless e_link contains "://" -%}{%- assign e_link = e_link | relative_url -%}{%- endunless -%}{%- endif -%}
  
-    {%- capture e_search -%}{{ e.title }} {{ e.author }} {{ e.description }} {{ e_topics | replace: "|", " " }} {{ e_type_label }} {{ e_lang }}{%- endcapture -%}
+    {%- capture e_search -%}{{ e.title }} {{ e.author }} {{ e.description }} {{ e_topics | replace: "|", " " }} {{ e_type_label }} {{ e_lang | replace: "|", " " }}{%- endcapture -%}
     {%- assign pill_list = e_topics | split: "|" %}
     <article class="lib-card" data-type="{{ e_type | escape }}" data-level="{{ e_level | escape }}" data-lang="{{ e_lang | escape }}" data-topics="{{ e_topics | escape }}" data-search="{{ e_search | downcase | strip_newlines | escape }}"{% if e.last_checked %} data-last-checked="{{ e.last_checked }}"{% endif %}>
       <div class="lib-badges">
         {% if e.featured == true %}<span class="lib-badge lib-badge--featured">⭐ Start here</span>{% endif %}
         <span class="lib-badge lib-badge--type">{{ e_type_label }}</span>
         {% if e_level_label %}<span class="lib-badge lib-badge--level">{{ e_level_label }}</span>{% endif %}
-        <span class="lib-badge lib-badge--lang">{{ e_lang }}</span>
+        {% for l in e_lang_list %}<span class="lib-badge lib-badge--lang">{{ l }}</span>{% endfor %}
         {% case e_access %}
           {% when "free" %}<span class="lib-badge lib-badge--free">Free</span>
           {% when "paywalled" %}<span class="lib-badge lib-badge--access">🔒 Paywalled</span>
@@ -628,7 +651,7 @@ author_profile: false
         text: norm(c.getAttribute("data-search")),
         type: c.getAttribute("data-type"),
         level: c.getAttribute("data-level"),
-        lang: c.getAttribute("data-lang"),
+        lang: (c.getAttribute("data-lang") || "").split("|").filter(Boolean),
         topics: (c.getAttribute("data-topics") || "").split("|").filter(Boolean)
       };
     });
@@ -647,7 +670,7 @@ author_profile: false
           (topic === "all" || i.topics.indexOf(topic) !== -1) &&
           (!val(selType)  || i.type  === val(selType)) &&
           (!val(selLevel) || i.level === val(selLevel)) &&
-          (!val(selLang)  || i.lang  === val(selLang)) &&
+          (!val(selLang)  || i.lang.indexOf(val(selLang)) !== -1) &&
           words.every(function (w) { return i.text.indexOf(w) !== -1; });
         i.el.classList.toggle("is-hidden", !ok);
         if (ok) shown++;
@@ -680,4 +703,3 @@ author_profile: false
     apply();
   })();
 </script>
- 
